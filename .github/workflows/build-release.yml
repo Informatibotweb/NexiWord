@@ -61,7 +61,7 @@ jobs:
           Architecture: amd64
           Maintainer: Nexiquar
           Depends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1
-          Recommends: espeak-ng | speech-dispatcherlibwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal
+          Recommends: espeak-ng | speech-dispatcher, libwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal
           Homepage: https://github.com/Informatibotweb/NexiWord
           Description: NexiWord by Nexiquar - native word processor
            Open-source native word processor: ribbon, styles, tables, track changes
