@@ -35,12 +35,48 @@ jobs:
           rm -f stage/NexiWord/*.d
           cp LICENSE-MIT LICENSE-APACHE NOTICE assets/app-icon/nexiword-1024.png stage/NexiWord/
           cd stage && if [ "$RUNNER_OS" = "Linux" ]; then tar -czf ../NexiWord-${{ matrix.label }}.tar.gz NexiWord; else 7z a ../NexiWord-${{ matrix.label }}.zip NexiWord >/dev/null || zip -r ../NexiWord-${{ matrix.label }}.zip NexiWord; fi
+      - name: Package .deb (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="${GITHUB_REF_NAME#v}"
+          case "$VER" in [0-9]*) ;; *) VER=1.0.0 ;; esac
+          ROOT=debroot
+          rm -rf "$ROOT"
+          install -Dm755 target/release/nexiword "$ROOT/usr/bin/nexiword"
+          install -Dm755 target/release/nexiword-cli "$ROOT/usr/bin/nexiword-cli"
+          install -Dm644 packaging/linux/app.nexiquar.nexiword.desktop "$ROOT/usr/share/applications/app.nexiquar.nexiword.desktop"
+          for s in 256 512; do install -Dm644 "assets/app-icon/hicolor/${s}x${s}/apps/app.nexiquar.nexiword.png" "$ROOT/usr/share/icons/hicolor/${s}x${s}/apps/app.nexiquar.nexiword.png"; done
+          install -Dm644 assets/app-icon/hicolor/scalable/apps/app.nexiquar.nexiword.svg "$ROOT/usr/share/icons/hicolor/scalable/apps/app.nexiquar.nexiword.svg" || true
+          install -Dm644 LICENSE-MIT "$ROOT/usr/share/doc/nexiword/LICENSE-MIT"
+          install -Dm644 LICENSE-APACHE "$ROOT/usr/share/doc/nexiword/LICENSE-APACHE"
+          install -Dm644 NOTICE "$ROOT/usr/share/doc/nexiword/NOTICE"
+          mkdir -p "$ROOT/DEBIAN"
+          cat > "$ROOT/DEBIAN/control" <<EOF
+          Package: nexiword
+          Version: $VER
+          Section: office
+          Priority: optional
+          Architecture: amd64
+          Maintainer: Nexiquar
+          Depends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1
+          Recommends: espeak-ng | speech-dispatcherlibwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal
+          Homepage: https://github.com/Informatibotweb/NexiWord
+          Description: NexiWord by Nexiquar - native word processor
+           Open-source native word processor: ribbon, styles, tables, track changes
+           and mail merge; reads and writes .docx, opens .odt/.rtf/.html/.md/.txt
+           and exports PDF. Includes nexiword-cli, a headless converter.
+          EOF
+          dpkg-deb --build --root-owner-group "$ROOT" "NexiWord_${VER}_amd64.deb"
+          dpkg-deb --info "NexiWord_${VER}_amd64.deb"
       - uses: actions/upload-artifact@v4
         with:
           name: NexiWord-${{ matrix.label }}
           path: |
             NexiWord-*.tar.gz
             NexiWord-*.zip
+            NexiWord_*.deb
           if-no-files-found: error
   web:
     runs-on: ubuntu-latest
