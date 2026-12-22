@@ -60,6 +60,8 @@ pub mod keytips;
 pub(crate) mod language_packs;
 mod local_time;
 pub mod md_source;
+pub(crate) mod nexicloud;
+pub(crate) mod nexicloud_config;
 pub mod mini_toolbar;
 pub mod objects;
 mod open_with;

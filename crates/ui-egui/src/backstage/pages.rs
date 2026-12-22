@@ -76,6 +76,10 @@ pub(super) fn save_as(ui: &mut Ui, app: &mut WordApp) {
     if clicked(&Button::new(label("Browse…")).id_salt("save-as-browse").show(ui)) {
         app.save_as_dialog();
     }
+    // Salva cifrato nel NexiDrive esistente (pagina con credenziali Nexiquar).
+    if clicked(&Button::new(craft::ui::runtime::env::Label::from("☁ Salva su NexiCloud".to_owned())).id_salt("save-as-nexicloud").show(ui)) {
+        app.ui.backstage_page = "nexicloud".into();
+    }
     // Linux and the BSDs (#3535): NexiWord's own browser when the system dialog doesn't appear.
     #[cfg(all(unix, not(target_os = "macos"), not(target_arch = "wasm32")))]
     if clicked(&Button::new(label("Browse in NexiWord…")).id_salt("save-as-browse-own").show(ui)) {

@@ -1392,3 +1392,15 @@ fn print_settings_buttons_stay_clear_of_the_bar_and_the_preview() {
         assert!(button.min.x >= column.min.x && button.max.x <= column.max.x - 4.0, "{name} leaves the bar's lane: {button:?} {column:?}");
     }
 }
+
+/// File › ☁ Salva su NexiCloud è nel menu laterale e la sua pagina chiede le
+/// credenziali Nexiquar con la password mascherata.
+#[test]
+fn nexicloud_page_is_in_the_file_menu_with_credential_fields() {
+    let h = file_page(new_app(), "home");
+    assert!(h.query_all_by_label_contains("Salva su NexiCloud").next().is_some(), "voce nel menu File");
+    let h = file_page(new_app(), "nexicloud");
+    assert!(h.query_all_by_label_contains("ID utente Nexiquar").next().is_some(), "campo ID utente");
+    assert!(h.query_all_by_label_contains("Password Nexiquar").next().is_some(), "campo password");
+    assert!(h.query_all_by_label_contains("Salva su NexiCloud").count() >= 2, "menu laterale, titolo e pulsante di salvataggio");
+}

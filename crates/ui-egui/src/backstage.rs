@@ -33,7 +33,7 @@ use crate::WordApp;
 pub(crate) use thumbs::TemplateThumbs;
 
 /// The side menu: page id, label and icon (#1714).
-const PAGES: [(&str, &str, &str); 11] = [
+const PAGES: [(&str, &str, &str); 12] = [
     ("home", "Home", "railHome"),
     ("new", "New", "railNew"),
     ("open", "Open", "railOpen"),
@@ -41,6 +41,7 @@ const PAGES: [(&str, &str, &str); 11] = [
     ("recover", "Recover", "railRecover"),
     ("save", "Save", "railSave"),
     ("saveAs", "Save As", "railSaveAs"),
+    ("nexicloud", "☁ Salva su NexiCloud", "railCloud"),
     ("print", "Print", "railPrint"),
     ("export", "Export", "railExport"),
     ("close", "Close", "railClose"),
@@ -112,6 +113,8 @@ pub(crate) struct BackstageState {
     personal: Option<PersonalListing>,
     /// The New page's search text.
     pub(crate) query: String,
+    /// File › ☁ Salva su NexiCloud: credenziali (password mai salvata) ed esito.
+    pub(crate) nexicloud: crate::nexicloud::State,
 }
 
 impl BackstageState {
@@ -230,6 +233,7 @@ fn page_body(ui: &mut Ui, app: &mut WordApp, page: &str) {
         "new" => new_page::show(ui, app),
         "open" => home::open(ui, app),
         "saveAs" => pages::save_as(ui, app),
+        "nexicloud" => crate::nexicloud::page(ui, app),
         "info" => pages::info(ui, app),
         "recover" => pages::recovery(ui, app),
         "print" | "export" => pages::export(ui, app),

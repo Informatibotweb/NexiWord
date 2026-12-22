@@ -300,6 +300,7 @@ The UI icons are SVG files in `crates/ui-egui/icons/`, one row each below. Gener
 | `crates/ui-egui/icons/railRecover.svg` | WordCraft contributors | original: hand-authored SVG paths for the File menu | MIT OR Apache-2.0 | File menu: Recover |
 | `crates/ui-egui/icons/railSave.svg` | WordCraft contributors | original: hand-authored SVG paths for the File menu | MIT OR Apache-2.0 | File menu: Save |
 | `crates/ui-egui/icons/railSaveAs.svg` | WordCraft contributors | original: hand-authored SVG paths for the File menu | MIT OR Apache-2.0 | File menu: SaveAs |
+| `crates/ui-egui/icons/railCloud.svg` | NexiWord contributors | original: hand-authored SVG paths for the File menu | MIT OR Apache-2.0 | File menu: Salva su NexiCloud |
 | `crates/ui-egui/icons/readAloud.svg` | WordCraft contributors | original: exported from WordCraft's own code-drawn icons (`crates/ui-egui/src/icons.rs` before the craft port), text glyphs redrawn as paths | MIT OR Apache-2.0 | UI icon |
 | `crates/ui-egui/icons/readMode.svg` | WordCraft contributors | original: exported from WordCraft's own code-drawn icons (`crates/ui-egui/src/icons.rs` before the craft port), text glyphs redrawn as paths | MIT OR Apache-2.0 | UI icon |
 | `crates/ui-egui/icons/recipients.svg` | WordCraft contributors | original: exported from WordCraft's own code-drawn icons (`crates/ui-egui/src/icons.rs` before the craft port), text glyphs redrawn as paths | MIT OR Apache-2.0 | UI icon |

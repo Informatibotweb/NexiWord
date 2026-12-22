@@ -245,6 +245,7 @@ static WORDCRAFT_ICONS_TABLE: &[(&str, &[u8])] = &[
     ("railRecover", include_bytes!("../icons/railRecover.svg")),
     ("railSave", include_bytes!("../icons/railSave.svg")),
     ("railSaveAs", include_bytes!("../icons/railSaveAs.svg")),
+    ("railCloud", include_bytes!("../icons/railCloud.svg")),
     ("readAloud", include_bytes!("../icons/readAloud.svg")),
     ("readMode", include_bytes!("../icons/readMode.svg")),
     ("recipients", include_bytes!("../icons/recipients.svg")),
