@@ -19,6 +19,7 @@ jobs:
           - os: macos-latest
             label: macOS-arm64
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -80,6 +81,7 @@ jobs:
           if-no-files-found: error
   web:
     runs-on: ubuntu-24.04
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
