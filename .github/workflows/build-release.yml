@@ -21,7 +21,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: Linux deps
         if: runner.os == 'Linux'
@@ -71,7 +71,7 @@ jobs:
           EOF
           dpkg-deb --build --root-owner-group "$ROOT" "NexiWord_${VER}_amd64.deb"
           dpkg-deb --info "NexiWord_${VER}_amd64.deb"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NexiWord-${{ matrix.label }}
           path: |
@@ -83,7 +83,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
@@ -94,7 +94,7 @@ jobs:
       - run: trunk build --release
         working-directory: apps/wordcraft-web
       - run: cd dist/web && zip -r ../../NexiWord-Web.zip .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: NexiWord-Web
           path: NexiWord-Web.zip
@@ -104,11 +104,11 @@ jobs:
     needs: [build, web]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: artifacts
           merge-multiple: true
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: NexiWord ${{ github.ref_name }}
           make_latest: true
